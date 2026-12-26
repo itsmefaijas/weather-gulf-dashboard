@@ -1,0 +1,1 @@
+{ "name": "weather-gulf-dashboard", "version": "1.0.0", "private": true, "description": "Gulf weather dashboard with heat and UV warnings using Open-Meteo", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }

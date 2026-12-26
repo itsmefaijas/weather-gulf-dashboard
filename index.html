@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gulf Weather — heat and UV for Oman, UAE and the Gulf</title>
+<meta name="description" content="Free weather for Muscat, Sohar, Salalah, Dubai, Riyadh, Doha and more: temperature, feels like, humidity, 24-hour and 7-day forecast, heat warnings, UV levels and the cooler hours for outdoor work.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><h1>Gulf Weather</h1><p>Heat, UV and the forecast for Gulf cities</p></header>
+<main>
+<section class="card">
+  <div class="row"><label class="field">City<select id="city"></select></label><button type="button" id="geo">Use my location</button><label class="field">Units<select id="unit"><option value="c">°C</option><option value="f">°F</option></select></label><button type="button" id="refresh">Refresh</button></div>
+  <p id="status" class="note" aria-live="polite"></p>
+  <div id="out" hidden>
+    <div class="now"><span class="ic" id="nowIc" aria-hidden="true"></span><div><div class="t" id="nowT"></div><div id="nowTxt"></div></div><div class="meta" id="nowMeta"></div></div>
+    <div id="warn" class="warn" role="alert" hidden></div>
+    <p id="best"></p>
+    <h2>Next 24 hours</h2><div class="hours" id="hours"></div>
+    <h2>7 days</h2><ul class="days" id="days"></ul>
+  </div>
+</section>
+</main>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/weather-gulf-dashboard">Source on GitHub</a> · MIT · <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (CC BY 4.0)</footer>
+<script src="weather.js"></script><script src="app.js"></script>
+</body></html>
