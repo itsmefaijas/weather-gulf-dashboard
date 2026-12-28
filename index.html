@@ -16,17 +16,32 @@
 <header class="top"><h1>Gulf Weather</h1><p>Heat, UV and the forecast for Gulf cities</p></header>
 <main>
 <section class="card">
-  <div class="row"><label class="field">City<select id="city"></select></label><button type="button" id="geo">Use my location</button><label class="field">Units<select id="unit"><option value="c">°C</option><option value="f">°F</option></select></label><button type="button" id="refresh">Refresh</button></div>
+  <div class="ctrl"><label class="field">Place<select id="city"></select></label><button type="button" id="star" aria-pressed="false" title="Save this place">☆ Save</button><button type="button" id="geo">Use my location</button><label class="field">Units<select id="unit"><option value="c">°C</option><option value="f">°F</option></select></label><button type="button" id="refresh">Refresh</button></div>
+  <form id="sform" class="search" role="search"><input id="sq" type="search" placeholder="Find another town or city" aria-label="Find a place"><button type="submit">Search</button></form>
+  <ul id="sres" class="sres" hidden></ul>
   <p id="status" class="note" aria-live="polite"></p>
   <div id="out" hidden>
     <div class="now"><span class="ic" id="nowIc" aria-hidden="true"></span><div><div class="t" id="nowT"></div><div id="nowTxt"></div></div><div class="meta" id="nowMeta"></div></div>
     <div id="warn" class="warn" role="alert" hidden></div>
-    <p id="best"></p>
-    <h2>Next 24 hours</h2><div class="hours" id="hours"></div>
+    <p id="best"></p><p id="rainNext" class="muted"></p>
+    <div class="tiles"><div class="tile" id="airT"><h3>Air and dust</h3><div id="air" class="muted">Loading…</div></div><div class="tile" id="seaT" hidden><h3>Sea</h3><div id="sea"></div></div><div class="tile"><h3>Sun</h3><div id="sun"></div></div><div class="tile"><h3>Wind</h3><div id="wind"></div></div></div>
+    <h2>Next 24 hours</h2><div class="chart" id="chart"></div><p class="legend"><span class="lt"></span> Temperature <span class="lf"></span> Feels like</p><div class="hours" id="hours"></div>
     <h2>7 days</h2><ul class="days" id="days"></ul>
+    <details class="plan" id="planBox" open><summary>Plan outdoor work</summary>
+      <p class="muted">Find the hours that suit a delivery, site work, a match or a walk.</p>
+      <div class="ctrl"><label class="field">Feels like at most <output id="pfO"></output><input type="range" id="pf" min="25" max="45" value="35"></label><label class="field">UV at most<select id="pu"><option value="2">2 (low)</option><option value="5">5 (moderate)</option><option value="7" selected>7 (high)</option><option value="99">Any</option></select></label><label class="field">At least<select id="ph"><option value="1">1 hour</option><option value="2" selected>2 hours</option><option value="3">3 hours</option><option value="4">4 hours</option></select></label><label class="field">Days<select id="pd"><option value="1">Today</option><option value="3" selected>3 days</option><option value="7">7 days</option></select></label><label class="field"><span><input type="checkbox" id="pn"> Night hours too</span></label></div>
+      <ul id="planOut" class="planout"></ul>
+    </details>
+    <div class="row share"><a class="btn" id="wa" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a><button type="button" id="copy">Copy summary</button></div>
   </div>
 </section>
+<section class="card" id="cmpBox">
+  <h2>Compare places</h2>
+  <p class="muted">Your saved places side by side. Save a place with ☆ above. With nothing saved, the main Gulf cities are shown.</p>
+  <button type="button" id="cmpGo">Compare now</button>
+  <table id="cmp" hidden><thead><tr><th>Place</th><th>Now</th><th>Feels</th><th>Today</th><th>UV</th></tr></thead><tbody></tbody></table>
+</section>
 </main>
-<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/weather-gulf-dashboard">Source on GitHub</a> · MIT · <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (CC BY 4.0) · <a href="https://github.com/itsmefaijas">More projects</a></footer>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/weather-gulf-dashboard">Source on GitHub</a> · MIT · <a href="https://open-meteo.com/">Weather, air quality and marine data by Open-Meteo.com</a> (CC BY 4.0) · <a href="https://github.com/itsmefaijas">More projects</a></footer>
 <script src="weather.js"></script><script src="app.js"></script>
 </body></html>
