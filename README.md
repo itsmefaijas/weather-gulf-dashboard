@@ -30,4 +30,4 @@ Open `index.html`. Tests: `node --test`.
 
 ## Credits and license
 
-Weather, air quality, marine and place data by Open-Meteo.com, under CC BY 4.0. Code: MIT © Faijas Thacharakkal
+Weather, air quality, marine and place data by Open-Meteo.com, under CC BY 4.0. Code: MIT © Faijas · AutoTechServe
